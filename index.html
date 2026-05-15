@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Discipline</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;600;700;800&display=swap");
+
+      :root {
+        --ink: #273043;
+        --muted: #6f7487;
+        --cream: #fffaf0;
+        --rose: #f8cdda;
+        --peach: #ffd8be;
+        --mint: #c9f2df;
+        --sky: #c8e7f5;
+        --lavender: #ded0f7;
+        --card: rgba(255, 255, 255, 0.72);
+        --card-strong: rgba(255, 255, 255, 0.88);
+        --shadow: 0 24px 70px rgba(71, 85, 105, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.78) 0 13rem, transparent 13.1rem),
+          linear-gradient(135deg, var(--rose), var(--peach) 30%, var(--mint) 62%, var(--sky));
+        overflow-x: hidden;
+      }
+
+      main {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 32px 18px;
+      }
+
+      .app {
+        width: min(980px, 100%);
+        display: grid;
+        gap: 18px;
+      }
+
+      .quote-panel {
+        position: relative;
+        overflow: hidden;
+        min-height: 540px;
+        border: 1px solid rgba(255, 255, 255, 0.62);
+        border-radius: 28px;
+        padding: clamp(28px, 6vw, 72px);
+        background: var(--card);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(20px);
+      }
+
+      .quote-panel::before,
+      .quote-panel::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.44);
+        pointer-events: none;
+      }
+
+      .quote-panel::before {
+        width: 210px;
+        height: 210px;
+        right: -58px;
+        top: -48px;
+      }
+
+      .quote-panel::after {
+        width: 150px;
+        height: 150px;
+        left: -46px;
+        bottom: 42px;
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 30px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .date-pill {
+        min-width: fit-content;
+        border-radius: 999px;
+        padding: 10px 14px;
+        background: var(--card-strong);
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 13ch;
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: clamp(3.5rem, 11vw, 8.8rem);
+        font-weight: 400;
+        line-height: 0.88;
+      }
+
+      .quote-mark {
+        color: #ec8fab;
+        font-style: italic;
+      }
+
+      blockquote {
+        margin: 0;
+        max-width: 780px;
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: clamp(2.05rem, 5.2vw, 4.6rem);
+        font-weight: 400;
+        line-height: 1.02;
+      }
+
+      .author {
+        margin: -12px 0 0;
+        color: #7f5363;
+        font-size: clamp(1rem, 2vw, 1.18rem);
+        font-weight: 800;
+      }
+
+      .focus-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-top: 4px;
+      }
+
+      .focus-card {
+        min-height: 116px;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 18px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.5);
+        display: grid;
+        align-content: space-between;
+      }
+
+      .focus-card strong {
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .focus-card span {
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.35;
+      }
+
+      .action-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        border-radius: 20px;
+        padding: 16px 18px;
+        background: rgba(255, 255, 255, 0.52);
+        box-shadow: 0 16px 42px rgba(71, 85, 105, 0.12);
+        backdrop-filter: blur(16px);
+      }
+
+      .mantra {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.98rem;
+        font-weight: 700;
+      }
+
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 18px;
+        color: #fff;
+        background: #273043;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(39, 48, 67, 0.22);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      @media (max-width: 760px) {
+        main {
+          align-items: start;
+          padding-top: 18px;
+        }
+
+        .quote-panel {
+          min-height: auto;
+          border-radius: 22px;
+        }
+
+        .eyebrow,
+        .action-bar {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        h1 {
+          max-width: 8ch;
+        }
+
+        .focus-row {
+          grid-template-columns: 1fr;
+        }
+
+        .focus-card {
+          min-height: 94px;
+        }
+
+        button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="app" aria-label="Daily motivation app">
+        <div class="quote-panel">
+          <div class="content">
+            <div class="eyebrow">
+              <span>Daily Discipline</span>
+              <span class="date-pill" id="today"></span>
+            </div>
+
+            <h1>Today, choose yourself<span class="quote-mark">.</span></h1>
+
+            <blockquote id="quote"></blockquote>
+            <p class="author" id="author"></p>
+
+            <div class="focus-row" aria-label="Daily focus areas">
+              <div class="focus-card">
+                <strong>Discipline</strong>
+                <span>Do the next right thing before comfort talks you out of it.</span>
+              </div>
+              <div class="focus-card">
+                <strong>Belief</strong>
+                <span>Keep promises to yourself and confidence will follow.</span>
+              </div>
+              <div class="focus-card">
+                <strong>Action</strong>
+                <span>Start for five minutes. Momentum rarely needs more.</span>
+              </div>
+              <div class="focus-card">
+                <strong>Health</strong>
+                <span>Eat, move, rest, and speak to yourself like you matter.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <p class="mantra" id="mantra"></p>
+          <button type="button" id="newQuote">Refresh inspiration</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const quotes = [
+        {
+          text: "Discipline is choosing what you want most over what you want right now.",
+          author: "Daily Reminder",
+          mantra: "One focused action today is stronger than ten perfect plans."
+        },
+        {
+          text: "You become confident by keeping the small promises no one else sees.",
+          author: "Daily Reminder",
+          mantra: "Keep one promise to yourself before the day ends."
+        },
+        {
+          text: "Do not wait to feel ready. Begin, and let readiness catch up.",
+          author: "Daily Reminder",
+          mantra: "Five honest minutes can break procrastination."
+        },
+        {
+          text: "Your future self is built by the choices you repeat when nobody is watching.",
+          author: "Daily Reminder",
+          mantra: "Make the healthy choice obvious and the lazy choice harder."
+        },
+        {
+          text: "Believe in your ability to improve, then prove it with one brave step.",
+          author: "Daily Reminder",
+          mantra: "Progress is evidence. Create some today."
+        },
+        {
+          text: "A disciplined day is not perfect. It is simply redirected every time you drift.",
+          author: "Daily Reminder",
+          mantra: "Notice the drift, return to the work."
+        },
+        {
+          text: "The life you want is hiding inside the habits you keep avoiding.",
+          author: "Daily Reminder",
+          mantra: "Choose one habit and make it easy to begin."
+        },
+        {
+          text: "Small healthy choices compound into a body and mind you can trust.",
+          author: "Daily Reminder",
+          mantra: "Water, movement, real food, early rest."
+        },
+        {
+          text: "You do not need a better mood. You need a clear next move.",
+          author: "Daily Reminder",
+          mantra: "Name the next move. Take it now."
+        },
+        {
+          text: "Self-belief grows when your actions vote for the person you are becoming.",
+          author: "Daily Reminder",
+          mantra: "Cast one vote for your future self."
+        }
+      ];
+
+      const quoteEl = document.querySelector("#quote");
+      const authorEl = document.querySelector("#author");
+      const mantraEl = document.querySelector("#mantra");
+      const todayEl = document.querySelector("#today");
+      const refreshButton = document.querySelector("#newQuote");
+
+      const today = new Date();
+      const start = new Date(today.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((today - start) / 86400000);
+      let activeIndex = dayOfYear % quotes.length;
+
+      todayEl.textContent = today.toLocaleDateString("en", {
+        weekday: "long",
+        month: "long",
+        day: "numeric"
+      });
+
+      function renderQuote(index) {
+        const quote = quotes[index];
+        quoteEl.textContent = quote.text;
+        authorEl.textContent = `- ${quote.author}`;
+        mantraEl.textContent = quote.mantra;
+      }
+
+      refreshButton.addEventListener("click", () => {
+        activeIndex = (activeIndex + 1) % quotes.length;
+        renderQuote(activeIndex);
+      });
+
+      renderQuote(activeIndex);
+    </script>
+  </body>
+</html>
